@@ -1,0 +1,52 @@
+@startuml
+package M0_Base {
+    interface Reservable {
+        + reservarAsiento(): boolean
+        + liberarAsiento(): boolean
+        + obtenerAsientosDisponibles(): int
+        + estaLleno(): boolean
+    }
+}
+
+package M1_Gestion_Rutas {
+    class Ruta {
+        - codigo: String
+        - origen: String
+        - destino: String
+        - paradasIntermedias: List<String>
+        - precioBase: double
+        - busAsignado: Bus
+        - choferAsignado: Chofer
+        + Ruta(codigo: String, origen: String, destino: String, precioBase: double)
+        + asignarBus(bus: Bus): void
+        + asignarChofer(chofer: Chofer): void
+        + agregarParada(parada: String): void
+    }
+    class GestorRutas {
+        - rutas: List<Ruta>
+        + registrarRuta(ruta: Ruta): boolean
+        + buscarRuta(codigo: String): Ruta
+    }
+}
+
+package M2_Gestion_Buses {
+    class Bus {
+        - placa: String
+        - capacidadMaxima: int
+        - asientosOcupados: int
+        + Bus(placa: String, capacidadMaxima: int)
+        + obtenerPorcentajeOcupacion(): double
+    }
+    class GestorBuses {
+        - buses: List<Bus>
+        + registrarBus(bus: Bus): boolean
+        + buscarBus(placa: String): Bus
+        + obtenerBusesNoAsignados(todasLasRutas: List<Ruta>): List<Bus>
+    }
+}
+
+Reservable <|.. Bus
+GestorRutas *-- Ruta
+GestorBuses *-- Bus
+Ruta o-- Bus
+@enduml

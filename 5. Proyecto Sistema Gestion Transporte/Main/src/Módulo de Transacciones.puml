@@ -1,0 +1,45 @@
+@startuml
+package M0_Base {
+    interface Pagable {
+        + getPrecioBase(): double
+        + calcularPrecioFinal(): double
+        + obtenerPorcentajeDescuento(): double
+    }
+}
+
+package M6_Venta_Boletos {
+    class Boleto {
+        - numeroBoleto: String
+        - fechaCompra: LocalDate
+        + Boleto(numeroBoleto: String, pasajero: Pasajero, ruta: Ruta)
+        + calcularPrecioFinal(): double
+    }
+    class GestorBoletos {
+        - boletos: List<Boleto>
+        + venderBoleto(numero: String, cedula: String, codigo: String): Boleto
+        + anularBoleto(numeroBoleto: String): boolean
+        + calcularIngresosPorRuta(codigoRuta: String): double
+    }
+}
+
+package M5_Gestion_Viajes {
+    class Cooperativa {
+        - gestorRutas: GestorRutas
+        - gestorBuses: GestorBuses
+        - gestorChoferes: GestorChoferes
+        - gestorPasajeros: GestorPasajeros
+        - gestorBoletos: GestorBoletos
+        - gestorAsignaciones: GestorAsignaciones
+        + Cooperativa()
+        + cargarDatosIniciales(): void
+    }
+    class GestorAsignaciones {
+        + asignarRecursos(codigoRuta: String, placaBus: String, cedulaChofer: String): void
+    }
+}
+
+Pagable <|.. Boleto
+GestorBoletos *-- Boleto
+Cooperativa *-- GestorBoletos
+Cooperativa *-- GestorAsignaciones
+@enduml

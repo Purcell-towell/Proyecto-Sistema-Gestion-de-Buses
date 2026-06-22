@@ -1,0 +1,102 @@
+@startuml
+
+package M0_Base {
+    abstract class Persona {
+        - cedula: String
+        - nombre: String
+        - telefono: String
+        + Persona(cedula: String, nombre: String, telefono: String)
+        + getCedula(): String
+        + getNombre(): String
+        + getTelefono(): String
+        + setTelefono(telefono: String): void
+        + {abstract} obtenerInformacion(): String
+@startuml
+
+package M0_Base {
+    abstract class Persona {
+        - cedula: String
+        - nombre: String
+        - telefono: String
+        + Persona(cedula: String, nombre: String, telefono: String)
+        + getCedula(): String
+        + getNombre(): String
+        + getTelefono(): String
+        + setTelefono(telefono: String): void
+        + {abstract} obtenerInformacion(): String
+    }
+}
+
+package M3_Gestion_Choferes {
+    class Chofer {
+        - numeroLicencia: String
+        - tipoLicencia: String
+        - aniosExperiencia: int
+        + Chofer(cedula: String, nombre: String, telefono: String, numeroLicencia: String, tipoLicencia: String, aniosExperiencia: int)
+        + getNumeroLicencia(): String
+        + getTipoLicencia(): String
+        + getAniosExperiencia(): int
+        + obtenerInformacion(): String
+    }
+
+    class GestorChoferes {
+        - choferes: List<Chofer>
+        + GestorChoferes()
+        + registrarChofer(chofer: Chofer): boolean
+        + buscarChofer(cedula: String): Chofer
+        + listarChoferes(): List<Chofer>
+        + existeChofer(cedula: String): boolean
+        + obtenerChoferesNoAsignados(todasLasRutas: List<Ruta>): List<Chofer>
+        + cargarDatosIniciales(): void
+    }
+
+    class ChoferYaAsignadoException extends java.lang.Exception {
+        + ChoferYaAsignadoException(mensaje: String)
+    }
+}
+
+package M4_Gestion_Pasajeros {
+    abstract class Pasajero {
+        + Pasajero(cedula: String, nombre: String, telefono: String)
+        + {abstract} getTipoPasajero(): String
+        + {abstract} getDescuento(): double
+        + obtenerInformacion(): String
+    }
+
+    class PasajeroFrecuente {
+        - {static} DESCUENTO: double = 10.0
+        + PasajeroFrecuente(cedula: String, nombre: String, telefono: String)
+        + getTipoPasajero(): String
+        + getDescuento(): double
+    }
+
+    class PasajeroEventual {
+        - {static} DESCUENTO: double = 0.0
+        + PasajeroEventual(cedula: String, nombre: String, telefono: String)
+        + getTipoPasajero(): String
+        + getDescuento(): double
+    }
+
+    class GestorPasajeros {
+        - pasajeros: List<Pasajero>
+        + GestorPasajeros()
+        + registrarPasajero(pasajero: Pasajero): boolean
+        + buscarPasajero(cedula: String): Pasajero
+        + listarPasajeros(): List<Pasajero>
+        + existePasajero(cedula: String): boolean
+        + cargarDatosIniciales(): void
+    }
+
+    class PasajeroNoRegistradoException extends java.lang.Exception {
+        + PasajeroNoRegistradoException(mensaje: String)
+    }
+}
+
+Persona <|-- Chofer
+Persona <|-- Pasajero
+Pasajero <|-- PasajeroFrecuente
+Pasajero <|-- PasajeroEventual
+GestorChoferes *-- Chofer
+GestorPasajeros *-- Pasajero
+
+@enduml
